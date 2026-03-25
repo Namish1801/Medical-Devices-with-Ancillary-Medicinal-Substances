@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Devices with Ancillary Medicinal Substances — MDR Rule 14 Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #050d1a;
+    --navy-mid: #0b1929;
+    --navy-card: #0f2035;
+    --navy-border: #1a3550;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+    --gold-pale: #f5e6b8;
+    --teal: #00b8a0;
+    --teal-dim: #007f6e;
+    --red: #e84545;
+    --red-dim: #a82f2f;
+    --text-primary: #e8edf5;
+    --text-secondary: #8fa3bc;
+    --text-muted: #4d6a85;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--navy);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── TOP BADGE BAR ── */
+  .top-bar {
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    text-align: center;
+    padding: 9px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(5, 13, 26, 0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--navy-border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    height: 62px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-badge {
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 120px 40px 100px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0, 184, 160, 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(201, 168, 76, 0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 50% at 50% 100%, rgba(11, 25, 41, 0.8) 0%, transparent 70%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 1000px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--teal);
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s 0.4s ease both;
+    margin-bottom: 60px;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--navy-border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--navy-border);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.5s ease both;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .stat-box {
+    background: var(--navy-card);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .sec-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--navy-border), transparent);
+    margin: 0 40px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+
+  .sec-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .sec-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 50px;
+    line-height: 1.8;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section {
+    padding: 90px 0;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    transform: translateY(-3px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+
+  .icon-gold { background: rgba(201,168,76,0.12); }
+  .icon-teal { background: rgba(0,184,160,0.12); }
+  .icon-red  { background: rgba(232,69,69,0.12); }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--navy-border);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .compare-table thead tr {
+    background: linear-gradient(90deg, var(--navy-card), rgba(201,168,76,0.08));
+  }
+
+  .compare-table th {
+    padding: 16px 22px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: left;
+    border-bottom: 2px solid var(--gold);
+    color: var(--gold);
+  }
+
+  .compare-table th:first-child { color: var(--text-muted); }
+
+  .compare-table td {
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--navy-border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+
+  .compare-table tbody tr:hover td { background: rgba(201,168,76,0.03); }
+
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .badge-removed {
+    display: inline-block;
+    background: rgba(232,69,69,0.15);
+    color: var(--red);
+    border: 1px solid rgba(232,69,69,0.3);
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .badge-new {
+    display: inline-block;
+    background: rgba(0,184,160,0.15);
+    color: var(--teal);
+    border: 1px solid rgba(0,184,160,0.3);
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .badge-update {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ── BIG HIGHLIGHT BLOCK ── */
+  .highlight-block {
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, rgba(0,184,160,0.04) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+
+  .highlight-block.teal {
+    background: linear-gradient(135deg, rgba(0,184,160,0.06) 0%, rgba(0,184,160,0.02) 100%);
+    border-color: rgba(0,184,160,0.2);
+    border-left-color: var(--teal);
+  }
+
+  .highlight-block.red {
+    background: linear-gradient(135deg, rgba(232,69,69,0.06) 0%, rgba(232,69,69,0.02) 100%);
+    border-color: rgba(232,69,69,0.2);
+    border-left-color: var(--red);
+  }
+
+  .highlight-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .highlight-block.teal .highlight-title { color: var(--teal); }
+  .highlight-block.red .highlight-title { color: var(--red); }
+
+  .highlight-body {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.78;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal), rgba(0,184,160,0.2));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -28px;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    z-index: 1;
+  }
+
+  .timeline-dot.teal { border-color: var(--teal); }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .timeline-year.teal { color: var(--teal); }
+
+  .timeline-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .timeline-body {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* ── DOSSIER MODULE GRID ── */
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 800px) {
+    .module-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .module-box {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .module-box:hover, .module-box.active {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .module-box.active::after {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--gold);
+  }
+
+  .module-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .module-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .module-detail {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    min-height: 150px;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    margin-top: 2px;
+  }
+
+  .check-yes { background: rgba(0,184,160,0.15); color: var(--teal); }
+  .check-warn { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .check-no  { background: rgba(232,69,69,0.15);  color: var(--red); }
+
+  /* ── UPDATES SECTION ── */
+  .update-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .update-card:hover { border-color: rgba(201,168,76,0.4); }
+
+  .update-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--teal);
+  }
+
+  .update-card.gold::before { background: var(--gold); }
+  .update-card.red::before  { background: var(--red); }
+
+  .update-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .update-ref {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+
+  .update-ref.gold { color: var(--gold); }
+  .update-ref.red  { color: var(--red); }
+
+  .update-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--navy-border);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  .update-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .update-body {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.78;
+  }
+
+  /* ── AUTHORITY GRID ── */
+  .authority-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .authority-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .authority-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-2px);
+  }
+
+  .authority-flag { font-size: 1.6rem; margin-bottom: 8px; }
+
+  .authority-abbr {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .authority-country {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .authority-note {
+    font-size: 0.68rem;
+    color: var(--teal);
+    margin-top: 6px;
+    background: rgba(0,184,160,0.08);
+    border-radius: 4px;
+    padding: 2px 8px;
+    display: inline-block;
+  }
+
+  /* ── PROCESS FLOW ── */
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+  }
+
+  .flow-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .flow-num-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .flow-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--navy-card);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .flow-connector {
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
+    height: 40px;
+    margin: 0 auto;
+  }
+
+  .flow-content {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 4px;
+  }
+
+  .flow-head {
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+
+  .flow-sub {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .flow-tag {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .flow-tag.teal {
+    background: rgba(0,184,160,0.1);
+    border-color: rgba(0,184,160,0.2);
+    color: var(--teal);
+  }
+
+  /* ── KEY NUMBERS BAND ── */
+  .numbers-band {
+    background: linear-gradient(90deg, rgba(201,168,76,0.04) 0%, rgba(0,184,160,0.04) 50%, rgba(201,168,76,0.04) 100%);
+    border-top: 1px solid var(--navy-border);
+    border-bottom: 1px solid var(--navy-border);
+    padding: 64px 40px;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--navy-border);
+    border-radius: 14px;
+    overflow: hidden;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .number-item {
+    background: var(--navy);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .number-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .number-big.gold { color: var(--gold); }
+  .number-big.teal { color: var(--teal); }
+  .number-big.red  { color: var(--red); }
+
+  .number-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--navy-border);
+    padding: 80px 40px 50px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--navy-border);
+    margin-bottom: 48px;
+  }
+
+  .editor-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  .editor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .editor-title {
+    font-size: 0.88rem;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .editor-inst {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-disclaimer {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-refs {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .linkedin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #0077B5;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+
+  .linkedin-btn:hover { background: #005fa3; }
+
+  /* ── SECTION ALT BG ── */
+  .alt-bg {
+    background: var(--navy-mid);
+  }
+
+  /* ── TEXT UTILITIES ── */
+  strong { color: var(--text-primary); font-weight: 500; }
+  .gold-text { color: var(--gold); }
+  .teal-text { color: var(--teal); }
+  .red-text  { color: var(--red); }
+
+  p + p { margin-top: 14px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    .hero { padding: 100px 20px 80px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+    .module-grid { grid-template-columns: repeat(2, 1fr); }
+    .numbers-band { padding: 48px 20px; }
+    footer { padding: 60px 20px 40px; }
+    .sec-divider { margin: 0 20px; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MODULE TABS ── */
+  .module-content-panel { display: none; }
+  .module-content-panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">EU MDR 2017/745 — Updated to 2026 Regulatory Amendments Including Regulation (EU) 2023/607 &amp; EC Reform Proposal Dec 2025</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MDR · Rule 14</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#rule14">Rule 14</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#dossier">Dossier</a></li>
+    <li><a href="#authorities">Authorities</a></li>
+    <li><a href="#updates">Updates</a></li>
+  </ul>
+  <span class="nav-badge">2026 Edition</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      EU MDR 2017/745 · Annex VIII · Rule 14
+    </div>
+    <h1 class="hero-title">Medical Devices with<br><em>Ancillary Medicinal</em><br>Substances</h1>
+    <p class="hero-subtitle">A Comprehensive Regulatory Intelligence Guide</p>
+    <p class="hero-desc">An authoritative reference covering MDR Rule 14 classification, the mandatory medicinal consultation process, dossier requirements, EU Competent Authority landscape, and all regulatory amendments through 2026 — including the transitional deadline extension to 2027.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">EU MDR 2017/745</span>
+      <span class="hero-tag">Rule 14 · Class III</span>
+      <span class="hero-tag">MDCG 2020-12</span>
+      <span class="hero-tag">MDCG 2022-5</span>
+      <span class="hero-tag">Reg. (EU) 2023/607</span>
+      <span class="hero-tag">EC Reform 2025</span>
+    </div>
+    <div class="hero-author reveal" style="display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,0.04);border:1px solid var(--navy-border);border-radius:50px;padding:10px 22px 10px 10px;margin-bottom:36px;animation:fadeUp 0.8s 0.55s ease both;">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);flex-shrink:0;">N</div>
+      <div style="text-align:left;">
+        <div style="font-size:0.82rem;font-weight:500;color:var(--white);letter-spacing:0.02em;">Namish Vikas Patil</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.03em;">M.Tech Biomedical Devices · IIT Indore</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">210</div>
+        <div class="stat-label">Max Days for CA Opinion</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2027</div>
+        <div class="stat-label">MDR Transition Deadline (Class III)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">18–24</div>
+        <div class="stat-label">Months — Full Process Duration</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── SECTION 1: OVERVIEW ──────────────── -->
+<section id="overview" class="content-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 01</p>
+      <h2 class="sec-title">Drug–Device Combinations in the EU</h2>
+      <p class="sec-intro">The European regulatory framework draws a fundamental distinction between two types of product combinations. Which component performs the principal intended purpose determines the entire regulatory pathway, regulatory authority in charge, and the legal framework that applies.</p>
+    </div>
+
+    <div class="card-grid card-grid-2 reveal">
+
+      <div class="card">
+        <div class="card-icon icon-teal">🔬</div>
+        <div class="card-title">Device–Drug Combination (MDR Article 1(8))<br><small style="color:var(--teal);font-size:0.78rem;">Device "Incorporating" a Medicine</small></div>
+        <div class="card-body">
+          <p>The <strong>medical device is primary</strong>. It contains a medicinal substance as an integral, inseparable part. The medicine plays a supportive or ancillary role — it helps the device achieve its purpose, but is not the principal mechanism of action.</p>
+          <p style="margin-top:12px;"><strong>Regulatory outcome:</strong> Whole product regulated as a <span class="teal-text">medical device under EU MDR</span>. MDR <strong>Rule 14</strong> applies → Class III classification → Notified Body + mandatory medicinal consultation.</p>
+          <div class="highlight-block teal" style="margin-top:16px;">
+            <div class="highlight-title">Real-World Examples</div>
+            <div class="highlight-body">Drug-eluting stents · Antibiotic-coated sutures · Heparin-coated catheters · Antibacterial surgical mesh · Condoms with spermicide · Drug-eluting orthopaedic implants · IVF culture media with growth factors</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-gold">💊</div>
+        <div class="card-title">Drug–Device Combination (MDR Article 1(9))<br><small style="color:var(--gold);font-size:0.78rem;">Device "Administering" a Medicine</small></div>
+        <div class="card-body">
+          <p>The <strong>medicine is primary</strong>. The device component merely delivers, administers, or measures the medicinal product. The therapeutic action is achieved by the drug, not the device.</p>
+          <p style="margin-top:12px;"><strong>Regulatory outcome:</strong> Whole product regulated as a <span class="gold-text">medicinal product under Directive 2001/83/EC</span> (as amended by MDR Art. 117). The medicines authority leads; MDR applies to the device component's conformity only.</p>
+          <div class="highlight-block" style="margin-top:16px;">
+            <div class="highlight-title">Real-World Examples</div>
+            <div class="highlight-body">Pre-filled insulin syringes · Insulin pens &amp; auto-injectors · Metered-dose inhalers · Drug-eluting transdermal patches · Prefilled biologics cartridges · Inhalation devices with fixed drug</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="highlight-block red reveal" style="margin-top:30px;">
+      <div class="highlight-title">⚠ Critical Decision Point — Who Decides Classification?</div>
+      <div class="highlight-body">The responsibility to correctly classify the product rests with the <strong>manufacturer</strong>. The Notified Body will verify this classification during the conformity assessment. Disputes between the manufacturer's classification and the NB's view can escalate to the <strong>MDR Article 51 procedure</strong>, involving national competent authorities and potentially the European Commission. Misclassification carries significant legal, commercial, and patient safety consequences.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 2: WHAT IS AN AMS ──────────────── -->
+<section class="content-section alt-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 02</p>
+      <h2 class="sec-title">What is an Ancillary Medicinal Substance?</h2>
+      <p class="sec-intro">Three conditions must all be satisfied simultaneously for a substance to qualify as an "ancillary medicinal substance" under MDR Annex VIII, Rule 14.</p>
+    </div>
+
+    <div class="card-grid card-grid-3 reveal">
+      <div class="card">
+        <div class="card-icon icon-teal">①</div>
+        <div class="card-title">Integral Part of the Device</div>
+        <div class="card-body">The substance must be physically <strong>incorporated as an inseparable, integral component</strong> of the device. It is not a separate accessory, a refill, or an optional add-on. It cannot be removed from the device without fundamentally altering or destroying it.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-gold">②</div>
+        <div class="card-title">Qualifies as a Medicinal Product if Used Alone</div>
+        <div class="card-body">If the substance were administered independently (outside the device), it would be considered a <strong>medicinal product</strong> under Article 1, point 2 of Directive 2001/83/EC — meaning it acts on the human body through a <span class="gold-text">pharmacological, immunological, or metabolic</span> mechanism. Note: concentration level in the device is no longer a defence under MDR.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-red">③</div>
+        <div class="card-title">Ancillary (Not Primary) Action</div>
+        <div class="card-body">The substance's action is <strong>secondary and supportive</strong> to the device's principal intended purpose. The device's primary function is achieved by physical, mechanical, or other non-medicinal means. The substance contributes to claims made for the device but does not define its primary purpose.</div>
+      </div>
+    </div>
+
+    <div class="highlight-block reveal" style="margin-top:30px;">
+      <div class="highlight-title">The Pharmacological Action Test — What Does It Mean?</div>
+      <div class="highlight-body">
+        <strong>Pharmacological action</strong> = the substance interacts with a cellular receptor, enzyme, ion channel, or other molecular target to produce a biological effect. Example: antibiotic molecules binding to bacterial ribosomes on a coated suture.<br><br>
+        <strong>Immunological action</strong> = the substance modifies immune responses — activating, suppressing, or directing the immune system. Example: hyaluronic acid components interacting with CD44 receptors on immune cells.<br><br>
+        <strong>Metabolic action</strong> = the substance participates in or modifies metabolic processes — being broken down, synthesised into other molecules, or altering biochemical pathways. Example: growth factors incorporated into a scaffold that are metabolised by surrounding tissue cells.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 3: RULE 14 ──────────────── -->
+<section id="rule14" class="content-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 03</p>
+      <h2 class="sec-title">MDR Rule 14 — The Classification Rule Explained</h2>
+      <p class="sec-intro">Rule 14 under MDR Annex VIII represents a significant tightening compared to its predecessor, MDD Annex IX Rule 13. Understanding the precise change is essential for every manufacturer with legacy MDD-certified devices.</p>
+    </div>
+
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MDD Annex IX — Rule 13</th>
+            <th>MDR Annex VIII — Rule 14 <span class="badge-new">Current Law</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Device Classification</td>
+            <td>Class III</td>
+            <td>Class III</td>
+          </tr>
+          <tr>
+            <td>"Liability to act upon the body" clause</td>
+            <td>Present — could be used to justify exemption from Rule 13 if substance not deemed capable of acting at the concentration used</td>
+            <td><span class="red-text">Completely removed</span> <span class="badge-removed">Deleted</span> — no longer a valid justification under any circumstances</td>
+          </tr>
+          <tr>
+            <td>Human blood / plasma derivatives</td>
+            <td>Covered under a <em>separate rule</em> (not Rule 13)</td>
+            <td>Explicitly <span class="badge-new">merged into Rule 14</span> — "including a medicinal product derived from human blood or human plasma"</td>
+          </tr>
+          <tr>
+            <td>Medicinal consultation</td>
+            <td>Required — but "liability to act" exemption was commonly applied to avoid it</td>
+            <td><strong>Mandatory without exception</strong> — GSPR 12.1 (Annex I) and MDR Article 52(9)</td>
+          </tr>
+          <tr>
+            <td>Reference to Directive 2001/83/EC</td>
+            <td>General Article 1 reference</td>
+            <td>Specific reference to <strong>point 2 of Article 1</strong> and <strong>point 10</strong> (blood/plasma derivatives) — more precise</td>
+          </tr>
+          <tr>
+            <td>Consultation authority</td>
+            <td>Any EU CA or MHRA (pre-Brexit)</td>
+            <td>Any EU CA or EMA (MHRA no longer eligible for EU CE marking)</td>
+          </tr>
+          <tr>
+            <td>Transition deadline</td>
+            <td>Expired May 26, 2024</td>
+            <td>Extended to <span class="badge-update">31 Dec 2027</span> (Class III) by Reg. EU 2023/607</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-block red reveal" style="margin-top:36px;">
+      <div class="highlight-title">🚨 The Single Most Important Change: Removal of "Liability to Act"</div>
+      <div class="highlight-body">
+        Under the MDD, many manufacturers argued successfully that a substance present in trace or small quantities in their device was not "liable to act upon the human body" — therefore Rule 13 did not apply, no Class III classification was required, and no medicinal consultation was needed. This was the most commonly used route to avoid the expensive and time-consuming consultation process.<br><br>
+        <strong>Under MDR, this argument is entirely eliminated.</strong> The MDCG 2020-12 guidance states clearly that for all devices where this was previously the justification, the medicinal consultation <em>must</em> now take place. The only test remaining is whether the substance would qualify as a medicinal product if used separately — not whether it is "active enough" at its concentration in the device.
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:50px;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:20px;">The Three-Question Assessment Framework (MDCG 2020-12 / 2022-5)</h3>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Question 1:</strong> If the substance were used separately (independently of the device), could it be considered a medicinal product under Article 1(2) of Directive 2001/83/EC? Does it act through a pharmacological, immunological, or metabolic mechanism? — If YES, Rule 14 is in scope.</div>
+        </li>
+        <li>
+          <span class="check-icon check-yes">✓</span>
+          <div><strong>Question 2:</strong> Does the substance contribute to the claims made for the device in its labelling, Instructions for Use (IFU), or promotional materials? Does it have an ancillary action that supports the device's primary purpose? — If YES, classification as Class III under Rule 14 is confirmed.</div>
+        </li>
+        <li>
+          <span class="check-icon check-warn">!</span>
+          <div><strong>Question 3:</strong> Is the ancillary action truly secondary, or is the substance actually the principal mechanism of action? If the substance is the primary driver of the therapeutic effect, the product may be a medicinal product under Article 1(9) instead — reclassification and a different regulatory pathway applies.</div>
+        </li>
+        <li>
+          <span class="check-icon check-warn">!</span>
+          <div><strong>Important Note (MDCG 2022-5):</strong> All applicable classification rules must be evaluated in parallel. Rule 14 cannot be circumvented by relying on other rules. It applies alongside and in addition to any other relevant classification rules.</div>
+        </li>
+        <li>
+          <span class="check-icon check-no">✗</span>
+          <div><strong>What is NOT a valid argument under MDR:</strong> "The concentration is too low to act on the body" — This argument was valid under MDD Rule 13 but is completely invalid under MDR Rule 14. Concentration is irrelevant to the classification question.</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- NUMBERS BAND -->
+<div class="numbers-band reveal">
+  <div class="numbers-grid">
+    <div class="number-item">
+      <div class="number-big gold">70%+</div>
+      <div class="number-label">of MDD consultations were conducted by MHRA (now lost to Brexit)</div>
+    </div>
+    <div class="number-item">
+      <div class="number-big teal">4,000+</div>
+      <div class="number-label">MDD Rule 13 certificates across ~26 Notified Bodies (2019 data)</div>
+    </div>
+    <div class="number-item">
+      <div class="number-big gold">14</div>
+      <div class="number-label">EU medicines authorities accepting consultations (2022 MDCG data)</div>
+    </div>
+    <div class="number-item">
+      <div class="number-big red">210</div>
+      <div class="number-label">Maximum days for CA to issue scientific opinion (clock stops on questions)</div>
+    </div>
+    <div class="number-item">
+      <div class="number-big teal">6</div>
+      <div class="number-label">Minimum months' advance notice required before submitting to CA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── SECTION 4: PROCESS ──────────────── -->
+<section id="process" class="content-section alt-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 04</p>
+      <h2 class="sec-title">Conformity Assessment & Consultation Process</h2>
+      <p class="sec-intro">All Rule 14 devices are Class III and must undergo a mandatory NB-led conformity assessment. The medicinal consultation with an EU Medicines Competent Authority is a non-negotiable part of this process — the NB cannot issue a certificate without it.</p>
+    </div>
+
+    <div class="card-grid card-grid-2 reveal" style="margin-bottom:48px;">
+      <div class="card">
+        <div class="card-title">Class III Non-Implantable Route</div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>Annex IX QMS (Chapters I &amp; III) + Annex IX Chapter II Technical Documentation <strong>OR</strong> Annex X Type Examination + Annex XI (Part A or B)</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Mandatory Medicines CA Consultation (2001/83/EC, EC/726/2004, etc.)</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Declaration of Conformity (Annex IV) → CE Marking (Annex V)</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Class III Implantable Route <span class="badge-update">Additional Step</span></div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>Same QMS / Type Examination routes as non-implantable</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Mandatory Medicines CA Consultation</div></li>
+            <li><span class="check-icon check-warn">!</span><div><strong>Additional mandatory step:</strong> Clinical Evaluation Consultation Procedure — Annex IX Section 5 / Annex X Section 6. A clinical expert panel reviews clinical evidence before CE marking.</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Declaration of Conformity → CE Marking</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:28px;">Step-by-Step: The Medicinal Consultation Process</h3>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">1</div>
+            <div class="flow-connector"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">Manufacturer Prepares Medicinal Dossier (CTD Format)</div>
+            <div class="flow-sub">The manufacturer compiles the full medicinal dossier in Common Technical Document (CTD) format covering Modules 1–5. This includes quality, non-clinical, and clinical documentation on the ancillary substance. The NB's medicinal team reviews completeness before submission.</div>
+            <span class="flow-tag">Manufacturer Responsibility</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">2</div>
+            <div class="flow-connector"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">NB Medicinal Team Writes Usefulness Report &amp; Makes Application</div>
+            <div class="flow-sub">The Notified Body's medicinal experts independently assess the justification for incorporating the substance ("usefulness report") and formally submit the full dossier package to the chosen EU Medicines Competent Authority or EMA. At least <strong>6 months' notice</strong> must be given to the CA before submission.</div>
+            <span class="flow-tag">NB Responsibility</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">3</div>
+            <div class="flow-connector"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">CA Documentation Validation Step</div>
+            <div class="flow-sub">The Medicines CA validates that the submitted dossier is complete and in the correct format before accepting it for review. Incomplete submissions are rejected at this stage, resetting timelines. This step alone can take weeks to months.</div>
+            <span class="flow-tag teal">CA Validation Gate</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">4</div>
+            <div class="flow-connector"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">CA Scientific Review — Up to 210 Days</div>
+            <div class="flow-sub">A CA team of Quality, Non-Clinical, and Clinical Assessors reviews the dossier. The 210-day clock is a maximum but it <strong>stops every time the CA raises a List of Outstanding Issues (LOI)</strong> — questions to the NB/manufacturer. This can result in total timelines well beyond 210 days. Target: avoid raising questions by submitting high-quality, complete documentation.</div>
+            <span class="flow-tag teal">210-Day Clock · Stoppable</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">5</div>
+            <div class="flow-connector"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">CA Issues Scientific Opinion</div>
+            <div class="flow-sub">The CA issues its scientific opinion on the quality, safety, and usefulness of the ancillary medicinal substance in the device. This opinion is binding on the NB — the NB must take due account of it in making its certification decision. A negative or conditional opinion has serious implications for the CE certificate.</div>
+            <span class="flow-tag">CA Opinion → NB Decision</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num-wrap">
+            <div class="flow-num">6</div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-head">NB Completes Conformity Assessment → CE Certificate &amp; Marking</div>
+            <div class="flow-sub">With the CA's positive scientific opinion in hand, the NB completes its conformity assessment of the full device, issues the EU Technical Documentation Assessment Certificate or EU Type-Examination Certificate, the manufacturer signs the Declaration of Conformity, and the CE mark is affixed.</div>
+            <span class="flow-tag teal">CE Mark Issued</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-block reveal" style="margin-top:40px;">
+      <div class="highlight-title">What is a "Usefulness Assessment"?</div>
+      <div class="highlight-body">The "usefulness" concept is specific to ancillary substance consultations. It evaluates: <strong>(a)</strong> the scientific and clinical rationale for incorporating that particular medicinal substance in relation to the device's specific intended purpose; <strong>(b)</strong> whether the substance is suitable to achieve its intended ancillary action; and <strong>(c)</strong> whether the inherent risks associated with the medicinal substance (safety profile, local and systemic effects, toxicology) are justified by the benefit it provides within the context of the device's intended use. This is a benefit-risk assessment focused exclusively on the substance, not the device as a whole.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 5: DOSSIER ──────────────── -->
+<section id="dossier" class="content-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 05</p>
+      <h2 class="sec-title">The Medicinal Dossier — CTD Format</h2>
+      <p class="sec-intro">The medicinal dossier must be prepared as a stand-alone document in the internationally harmonised Common Technical Document (CTD) format — the same format used for medicinal product marketing authorisation applications. Poor dossier quality is the single most common cause of timeline delays.</p>
+    </div>
+
+    <!-- Module Tabs -->
+    <div class="module-grid reveal" id="moduleTabs">
+      <div class="module-box active" onclick="showModule(0, this)">
+        <div class="module-num">Module 1</div>
+        <div class="module-name">Introduction</div>
+      </div>
+      <div class="module-box" onclick="showModule(1, this)">
+        <div class="module-num">Module 2</div>
+        <div class="module-name">Summaries</div>
+      </div>
+      <div class="module-box" onclick="showModule(2, this)">
+        <div class="module-num">Module 3</div>
+        <div class="module-name">Quality</div>
+      </div>
+      <div class="module-box" onclick="showModule(3, this)">
+        <div class="module-num">Module 4</div>
+        <div class="module-name">Non-Clinical</div>
+      </div>
+      <div class="module-box" onclick="showModule(4, this)">
+        <div class="module-num">Module 5</div>
+        <div class="module-name">Clinical</div>
+      </div>
+    </div>
+
+    <div class="module-detail reveal" id="moduleDetail">
+      <div class="module-content-panel active" id="mod0">
+        <p class="sec-label" style="margin-bottom:10px;">Module 1 — Introduction</p>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">This module sets the context for the entire dossier. It is the "front door" of the submission and must clearly present the device, the substance, and the justification for their combination.</p>
+        <ul class="checklist">
+          <li><span class="check-icon check-yes">✓</span><div><strong>General description of the medical device</strong> — intended purpose, patient population, clinical context, modes of use</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Justification for the ancillary medicinal substance</strong> — why this specific substance was chosen, what it does, why it is appropriate for this device application</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Critical evaluation of risk assessment results</strong> — a synthesised assessment of all identified risks associated with the substance in the context of the device</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>GMP Declaration</strong> — confirming that the ancillary medicinal substance is manufactured in accordance with Good Manufacturing Practice</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Labelling and IFU</strong> — all labelling and instructions for use relevant to the medicinal substance component</div></li>
+        </ul>
+      </div>
+      <div class="module-content-panel" id="mod1">
+        <p class="sec-label" style="margin-bottom:10px;">Module 2 — Summaries</p>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Expert summaries provide the CA assessors with a synthesised view of the evidence, written by qualified experts (pharmacist, toxicologist, clinician). These are critical because CA assessors frequently refer to the summaries first before examining detailed evidence.</p>
+        <ul class="checklist">
+          <li><span class="check-icon check-yes">✓</span><div><strong>Quality Overall Summary (QOS)</strong> — expert synthesis of all quality data in Module 3, covering the substance's manufacture, characterisation, and control</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Non-Clinical Overview and Summary</strong> — expert synthesis of pharmacology, pharmacokinetics, toxicology, and local tolerance data</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Clinical Overview and Summary</strong> — expert synthesis of the clinical evidence supporting the benefit-risk and usefulness conclusion for the substance in the device</div></li>
+        </ul>
+      </div>
+      <div class="module-content-panel" id="mod2">
+        <p class="sec-label" style="margin-bottom:10px;">Module 3 — Quality</p>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Module 3 covers two distinct quality dimensions and is often the most voluminous and technically demanding part of the dossier.</p>
+        <ul class="checklist">
+          <li><span class="check-icon check-yes">✓</span><div><strong>Quality of the ancillary medicinal substance itself</strong> — manufacturer information, manufacturing process, characterisation (structure, physico-chemical properties), control (specifications and analytical methods), reference standards, container/closure system, stability data</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Quality of the incorporation process</strong> — how the substance is integrated into the device, process validation, in-process controls, batch data, stability of the substance within the device, extractable/leachable analysis, dose delivery uniformity</div></li>
+          <li><span class="check-icon check-warn">!</span><div><strong>GMP compliance</strong> — substance manufacturer must comply with pharmaceutical GMP requirements. GMP certificate and declaration required. This is a common gap for device manufacturers working with chemical suppliers who are not GMP-certified.</div></li>
+        </ul>
+      </div>
+      <div class="module-content-panel" id="mod3">
+        <p class="sec-label" style="margin-bottom:10px;">Module 4 — Non-Clinical Data</p>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Module 4 provides the pre-clinical scientific evidence for the substance's mechanism of action and safety profile.</p>
+        <ul class="checklist">
+          <li><span class="check-icon check-yes">✓</span><div><strong>Pharmacodynamics</strong> — primary and secondary pharmacological effects, mechanism of action, dose-response data in relevant in vitro and in vivo models</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Pharmacokinetics</strong> — absorption, distribution, metabolism, and excretion (ADME) data relevant to the route of exposure from the device (often local)</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Local tolerance</strong> — specific studies evaluating tissue response at the site of application or implantation, cytotoxicity, sensitisation, genotoxicity</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Toxicology</strong> — acute, subacute, and chronic toxicity; reproductive toxicity; carcinogenicity as relevant — based on published literature and/or new studies</div></li>
+        </ul>
+      </div>
+      <div class="module-content-panel" id="mod4">
+        <p class="sec-label" style="margin-bottom:10px;">Module 5 — Clinical Data</p>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Module 5 is the clinically most significant module and the most scrutinised by CA Clinical Assessors. It must provide robust evidence that the substance does what it claims in the device context.</p>
+        <ul class="checklist">
+          <li><span class="check-icon check-yes">✓</span><div><strong>Data supporting benefit-risk</strong> — clinical evidence (studies, literature, real-world data) demonstrating that the ancillary substance provides a meaningful benefit to patients in the specific device context, and that this benefit outweighs the known risks</div></li>
+          <li><span class="check-icon check-yes">✓</span><div><strong>Usefulness substantiation</strong> — specific clinical data proving that the incorporation of the substance into the device delivers the claimed ancillary benefit. Randomised controlled trials comparing the device with vs. without the substance are ideal but literature-based submissions are common for established substances.</div></li>
+          <li><span class="check-icon check-warn">!</span><div><strong>Post-market data</strong> — for re-consultation (MDD → MDR transition), post-market clinical follow-up data accumulated since the original MDD consultation should be included. This can strengthen or complicate the risk profile.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-3 reveal" style="margin-top:40px;">
+      <div class="card">
+        <div class="card-icon icon-gold">📋</div>
+        <div class="card-title">MEDDEV 2.1/3 Rev 3</div>
+        <div class="card-body">The pre-MDR European Commission guidance on drug-device borderline products. Still referenced for dossier format guidance and historical context, though MDCG 2022-5 largely supersedes the classification portions under MDR.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-teal">🏛️</div>
+        <div class="card-title">EMA Dossier Requirements</div>
+        <div class="card-body">The EMA has published specific recommendations on procedural aspects and dossier requirements for its consultation by a Notified Body on ancillary medicinal substances — EMA/CHMP/578661/2010 rev 1. Essential reference for EMA-route submissions.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-gold">📖</div>
+        <div class="card-title">Eudralex Notice to Applicants Vol. 2B</div>
+        <div class="card-body">Defines the standard presentation and format of the CTD dossier for medicinal products for human use. Adopted as the format standard for Rule 14 medicinal dossiers, ensuring compatibility with CA review systems across all EU member states.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 6: AUTHORITIES ──────────────── -->
+<section id="authorities" class="content-section alt-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 06</p>
+      <h2 class="sec-title">EU Medicines Competent Authorities</h2>
+      <p class="sec-intro">The Notified Body has freedom to approach any EU Medicines Competent Authority for the Rule 14 consultation — except for human blood/plasma derivatives and certain centrally authorised substances, which must go to the EMA. However, only a limited number of authorities are willing and able to accept these consultations.</p>
+    </div>
+
+    <div class="authority-grid reveal">
+      <div class="authority-card">
+        <div class="authority-flag">🇩🇪</div>
+        <div class="authority-abbr">BfArM</div>
+        <div class="authority-country">Germany</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇫🇷</div>
+        <div class="authority-abbr">ANSM</div>
+        <div class="authority-country">France</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇸🇪</div>
+        <div class="authority-abbr">MPA</div>
+        <div class="authority-country">Sweden</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇭🇺</div>
+        <div class="authority-abbr">OGYÉI</div>
+        <div class="authority-country">Hungary</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇨🇿</div>
+        <div class="authority-abbr">SÚKL</div>
+        <div class="authority-country">Czech Republic</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇳🇱</div>
+        <div class="authority-abbr">MEB / CBG</div>
+        <div class="authority-country">Netherlands</div>
+        <div class="authority-note">Active</div>
+      </div>
+      <div class="authority-card">
+        <div class="authority-flag">🇪🇺</div>
+        <div class="authority-abbr">EMA</div>
+        <div class="authority-country">European Medicines Agency</div>
+        <div class="authority-note">Mandatory for blood derivatives</div>
+      </div>
+    </div>
+
+    <div class="highlight-block red reveal" style="margin-top:36px;">
+      <div class="highlight-title">⚠ Brexit Warning — MHRA No Longer Eligible for EU CE Marking Consultations</div>
+      <div class="highlight-body">Under the MDD, the UK's MHRA conducted over 70% of all medicinal consultations for all European Notified Bodies combined. Post-Brexit, the MHRA cannot be used for EU MDR/CE marking consultations. This has placed enormous additional pressure on the remaining EU authorities, which have far less capacity. The MDCG 2022-14 report confirmed that as of 2022, only 14 EU medicines authorities were accepting such consultations — the bottleneck is severe and timelines have been affected across the industry.<br><br>
+      <strong>For UKCA marking only</strong> (Great Britain market): MHRA consultation remains required and MHRA remains the relevant authority. These are separate processes and separate certificates.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 7: UPDATES ──────────────── -->
+<section id="updates" class="content-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 07</p>
+      <h2 class="sec-title">Regulatory Updates &amp; Amendments</h2>
+      <p class="sec-intro">Significant regulatory developments have occurred since the 2021 BSI webinar. Every manufacturer with Rule 14 devices must understand all of the following changes, as they materially affect classification decisions, transition timelines, and post-market obligations.</p>
+    </div>
+
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">June 2020</div>
+        <div class="timeline-head">MDCG 2020-12 — Transitional Consultation Guidance</div>
+        <div class="timeline-body">Published by the Medical Device Coordination Group to address the transition from MDD to MDR specifically for Rule 14 devices. Confirmed: (1) removal of the "liability to act" exemption; (2) mandatory re-consultation for all devices previously exempt under MDD; (3) NB must submit full dossier including last MDD opinion and consolidated list of changes; (4) NB can approach any EU CA — not bound to use the same CA as for MDD; (5) CA has up to 210 days (clock stoppable) to issue opinion. This document remains the primary operational guidance for the consultation process.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-year teal">October 2021</div>
+        <div class="timeline-head">MDCG 2021-24 — Updated Classification Guidance</div>
+        <div class="timeline-body">Comprehensive guidance on the classification of medical devices under MDR provided further clarification on substance-based devices. Clarified the interaction between Rule 14 (ancillary substances) and Rule 21 (devices composed of substances for absorption/application to body orifices or skin), which can both apply. Guidance acknowledged the need for careful case-by-case assessment for novel combination devices where the boundary between ancillary and primary substance action is not immediately clear.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">April 2022</div>
+        <div class="timeline-head">MDCG 2022-5 — New Borderline &amp; Classification Guidance <span class="badge-new">Key Update</span></div>
+        <div class="timeline-body">This landmark document largely replaced MEDDEV 2.1/3 Rev 3 for classification purposes under MDR. Key provisions directly affecting Rule 14:<br><br>
+        <strong>(1)</strong> A "principles-based" approach to pharmacological/immunological/metabolic action definitions — no longer relying on exhaustive substance lists.<br>
+        <strong>(2)</strong> All applicable classification rules must be evaluated in parallel — Rule 14 cannot be circumvented by relying on other rules.<br>
+        <strong>(3)</strong> Includes a list of herbal substances considered medicinal products — confirming their applicability to Rule 14 if incorporated in devices.<br>
+        <strong>(4)</strong> Importantly noted that MDCG 2022-5 does <em>not</em> cover the consultation process itself — manufacturers must still rely on MDCG 2020-12 and agency-specific guidance (EMA, national CAs) for the consultation procedure.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-year teal">June 2022</div>
+        <div class="timeline-head">MDCG 2022-14 — Report on CA Consultation Capacity <span class="badge-update">Capacity Alert</span></div>
+        <div class="timeline-body">The MDCG formally documented the capacity crisis facing EU medicines authorities in handling the expected volume of Rule 14 consultations during the MDR transition. Key findings: only 14 EU medicines authorities were accepting consultations at the time; the number of expected consultation requests vastly exceeded the available assessment capacity across all accepting authorities; COVID-19 prioritisation had already delayed many ongoing procedures. The report formally called on all EU medicines authorities to accept and efficiently process NB consultation requests, and recommended coordination mechanisms at EU level. This report underpinned the subsequent decision to extend transition timelines.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">March 2023</div>
+        <div class="timeline-head">Regulation (EU) 2023/607 — Transition Period Extension <span class="badge-new">Critical Timeline Change</span></div>
+        <div class="timeline-body">In response to the bottleneck in NB capacity and the documented CA consultation crisis, the European Parliament and Council adopted Regulation (EU) 2023/607, amending MDR to extend transition deadlines:<br><br>
+        <strong>Class III devices (including all Rule 14 devices):</strong> Extended to <strong>31 December 2027</strong> (previously 26 May 2024 for devices with valid MDD certificates issued after MDR application date, or May 2024 for others).<br><br>
+        <strong>Class IIb and lower devices:</strong> Extended to <strong>31 December 2028</strong>.<br><br>
+        <strong>Critical conditions apply</strong>: To benefit from the extension, the product must have had a valid MDD certificate before 26 May 2021; the certificate must not have expired; the device must not have undergone significant changes; a written agreement with a Notified Body must be in place; and the manufacturer must actively pursue MDR compliance. The extension is not an excuse to delay — manufacturers with 18–24 month consultation timelines must initiate applications by early-to-mid 2025 to meet the 2027 deadline.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-year teal">2024</div>
+        <div class="timeline-head">EMA Q&amp;A Document Revision — Lifecycle Management Obligations</div>
+        <div class="timeline-body">The EMA revised its Questions &amp; Answers document on the consultation procedure for ancillary medicinal substances. Key new clarifications include: (1) When changes occur to the device or substance after CE certification, the manufacturer must assess whether a new consultation or update consultation is required; (2) Specific guidance on what constitutes a "significant change" that triggers re-consultation versus a minor variation that does not; (3) Clarification on the lifecycle management of the CA's scientific opinion and its relationship to the NB's ongoing surveillance activities; (4) Updated guidance on GMP declarations for substance suppliers.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">December 2025</div>
+        <div class="timeline-head">European Commission MDR Reform Proposal <span class="badge-new">Emerging Development</span></div>
+        <div class="timeline-body">The European Commission published a legislative proposal to reform the MDR framework, with the principal objectives of reducing administrative burden, improving predictability and cost-efficiency of conformity assessment, and addressing the NB capacity crisis. For Rule 14 devices specifically, the proposal addresses: (1) The interface between MDR and the new Regulation on Substances of Human Origin (SoHO), directly relevant to devices incorporating human blood or plasma derivatives; (2) Potential streamlining of the consultation procedure for devices with well-established medicinal substances with long safety track records; (3) Revised provisions on NB obligations during re-consultation when changes are made to previously assessed devices. Legislative process ongoing — manufacturers should monitor progress but should not delay MDR compliance planning pending the outcome.</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ──────────────── SECTION 8: KEY TAKEAWAYS ──────────────── -->
+<section class="content-section alt-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Section 08</p>
+      <h2 class="sec-title">Planning Considerations &amp; Key Takeaways</h2>
+      <p class="sec-intro">For manufacturers navigating the MDR transition for Rule 14 devices, the following action items and realities must be understood and planned for at the senior management level.</p>
+    </div>
+
+    <div class="card-grid card-grid-2 reveal">
+
+      <div class="card">
+        <div class="card-icon icon-teal">📅</div>
+        <div class="card-title">Timeline Reality — Start Now</div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>Full process: <strong>18–24 months minimum</strong> from dossier submission to CE certificate</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Add 6+ months for CA notification and NB medicinal dossier review before submission</div></li>
+            <li><span class="check-icon check-warn">!</span><div>For the 2027 Class III deadline: applications need to be well underway by <strong>mid-2025 at the latest</strong></div></li>
+            <li><span class="check-icon check-warn">!</span><div>CA capacity remains constrained — slots are allocated in advance; early engagement is essential</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-gold">📁</div>
+        <div class="card-title">Dossier Quality is Everything</div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>CA validation rejections reset the entire timeline — invest in quality upfront</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Each question round from the CA stops the clock and can add months to the process</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>GMP compliance of the substance supplier is a common gap — verify early</div></li>
+            <li><span class="check-icon check-warn">!</span><div>Avoid making significant changes to the device or substance for the MDR application compared to the previously approved MDD version</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-red">⚖️</div>
+        <div class="card-title">Classification Review is Mandatory</div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>Every device previously relying on the "liability to act" exemption under MDD Rule 13 must be reclassified to Class III under MDR Rule 14</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>Review all labelling and IFU claims — any claim crediting the substance for a benefit is evidence of ancillary action</div></li>
+            <li><span class="check-icon check-warn">!</span><div>Document the classification rationale thoroughly — the NB will scrutinise it during conformity assessment</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-gold">🏢</div>
+        <div class="card-title">Senior Management Must Understand</div>
+        <div class="card-body">
+          <ul class="checklist">
+            <li><span class="check-icon check-yes">✓</span><div>The 2027 deadline is real and non-extendable (conditions of Reg. EU 2023/607 must be met)</div></li>
+            <li><span class="check-icon check-yes">✓</span><div>The process requires expert medicinal product knowledge — regulatory affairs alone is not sufficient; pharmaceutical and clinical expertise must be engaged</div></li>
+            <li><span class="check-icon check-warn">!</span><div>Resource and budget implications are significant: full medicinal dossier preparation, external GMP audits of substance suppliers, expert writing fees, CA fees, extended NB review</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="editor-label">Prepared &amp; Edited By</div>
+        <div class="editor-name">Namish Vikas Patil</div>
+        <div class="editor-title">M.Tech in Biomedical Devices</div>
+        <div class="editor-inst">Indian Institute of Technology Indore</div>
+        <div style="margin-top:24px;">
+          <a class="linkedin-btn" href="https://www.linkedin.com" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            Share on LinkedIn
+          </a>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);margin-bottom:10px;">MDR · Rule 14</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.9;">
+          EU MDR 2017/745<br>
+          Annex VIII — Rule 14<br>
+          MDCG 2020-12 · 2021-24 · 2022-5 · 2022-14<br>
+          Regulation (EU) 2023/607<br>
+          EC Reform Proposal, December 2025<br>
+          EMA Q&amp;A (Revised 2024)<br>
+          MEDDEV 2.1/3 Rev 3
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-disclaimer">This document is prepared for educational and professional informational purposes only. It is intended as a comprehensive regulatory summary for medical device industry professionals. This document does not constitute legal or regulatory advice. Manufacturers should consult directly with their Notified Body and legal / regulatory counsel for product-specific guidance. Regulatory requirements are subject to change — verify current requirements with official EU publications and guidance documents.</p>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 · Namish Vikas Patil · IIT Indore · All Rights Reserved</div>
+      <div class="footer-refs">
+        Primary Sources: EUR-Lex · European Commission · EMA · MDCG<br>
+        BSI Group Webinar · Theresa Jeary, Medicinal Expert, BSI (2021)
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Module tabs
+  function showModule(idx, clicked) {
+    document.querySelectorAll('.module-box').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.module-content-panel').forEach(p => p.classList.remove('active'));
+    clicked.classList.add('active');
+    document.getElementById('mod' + idx).classList.add('active');
+  }
+
+  // Animated counters (for hero stats)
+  function animateNumber(el, target, suffix) {
+    let start = 0;
+    const duration = 1600;
+    const step = 16;
+    const increment = target / (duration / step);
+    const timer = setInterval(() => {
+      start = Math.min(start + increment, target);
+      el.textContent = Math.round(start) + (suffix || '');
+      if (start >= target) clearInterval(timer);
+    }, step);
+  }
+
+  // Trigger counter animation when hero is in view
+  const statNums = document.querySelectorAll('.stat-num');
+  const targets = [210, 2027, 24];
+  const suffixes = ['', '', ''];
+  let countersStarted = false;
+
+  const heroObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !countersStarted) {
+      countersStarted = true;
+      statNums.forEach((el, i) => animateNumber(el, targets[i], suffixes[i]));
+    }
+  }, { threshold: 0.3 });
+  heroObs.observe(document.querySelector('.hero-stats'));
+</script>
+</body>
+</html>
